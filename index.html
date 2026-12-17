@@ -354,6 +354,85 @@
     font-size:14px;letter-spacing:.2em;color:#fff6dd;border:1px solid #ffe9b0;
     background:linear-gradient(180deg,#a87c28,#7d5a18);box-shadow:0 0 18px rgba(212,175,55,.45)}
 
+  /* ---------- 阴阳双界：山河人间 / 葬帝古星 ---------- */
+  body.yin{background:radial-gradient(120% 90% at 50% 38%,#2a1216 0%,#140a10 48%,#050308 100%)}
+  #map{transition:filter .9s ease}
+  body.yin #map{filter:saturate(.8) contrast(1.07) brightness(.93) sepia(.16)}
+  body.flipping #map{animation:mapFlip .95s ease-in-out}
+  @keyframes mapFlip{
+    0%{transform:perspective(1500px) rotateY(0deg) scale(1)}
+    48%{transform:perspective(1500px) rotateY(87deg) scale(.965)}
+    52%{transform:perspective(1500px) rotateY(-87deg) scale(.965)}
+    100%{transform:perspective(1500px) rotateY(0deg) scale(1)}
+  }
+  #worldSwitch{position:fixed;z-index:11;left:50%;transform:translateX(-50%);
+    top:calc(12px + env(safe-area-inset-top,0px));
+    display:flex;align-items:center;gap:2px;padding:4px;
+    background:rgba(6,18,32,.62);border:1px solid rgba(212,175,55,.5);border-radius:999px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  body.day #worldSwitch{background:rgba(250,247,238,.78);border-color:rgba(150,116,44,.5)}
+  body.yin #worldSwitch{background:rgba(18,8,12,.72);border-color:rgba(205,96,64,.6);
+    box-shadow:0 12px 36px rgba(0,0,0,.6),0 0 22px rgba(180,60,40,.25)}
+  .worldBtn{border:none;background:none;cursor:pointer;border-radius:999px;white-space:nowrap;
+    padding:6px 13px 7px 16px;color:rgba(243,233,210,.72);
+    font-size:15px;font-weight:900;letter-spacing:.18em;line-height:1.15;text-align:center;
+    transition:background .35s,color .35s,box-shadow .35s}
+  .worldBtn small{display:block;font-size:9px;font-weight:400;letter-spacing:.5em;opacity:.75;margin-bottom:1px}
+  body.day .worldBtn{color:rgba(52,66,58,.68)}
+  #worldYang.on{background:linear-gradient(180deg,#f4d98c,#c9962e);color:#4a3208;
+    box-shadow:0 0 18px rgba(255,214,120,.65)}
+  #worldYin.on{background:linear-gradient(180deg,#8e2f22,#571a14);color:#ffd9c4;
+    box-shadow:0 0 18px rgba(220,90,60,.55)}
+  #taijiBtn{flex:none;width:42px;height:42px;padding:0;border:none;background:none;cursor:pointer;
+    border-radius:50%;display:flex;align-items:center;justify-content:center}
+  #taijiBtn svg{width:38px;height:38px;display:block;transition:transform .95s cubic-bezier(.6,.05,.25,1);
+    filter:drop-shadow(0 3px 9px rgba(0,0,0,.55))}
+  #taijiBtn:active svg{scale:.92}
+  #flipFx{position:fixed;inset:0;z-index:13;pointer-events:none;display:none;
+    align-items:center;justify-content:center;flex-direction:column;gap:6px;text-align:center}
+  #flipFx.show{display:flex}
+  #flipFx .wash{position:absolute;inset:0;opacity:0}
+  #flipFx.to-yin .wash{background:radial-gradient(90% 90% at 50% 50%,rgba(40,8,12,.28),rgba(4,2,6,.78))}
+  #flipFx.to-yang .wash{background:radial-gradient(90% 90% at 50% 50%,rgba(255,244,214,.16),rgba(120,160,180,.5))}
+  #flipFx.show .wash{animation:flipWash 1.15s ease both}
+  @keyframes flipWash{0%{opacity:0}38%{opacity:1}100%{opacity:0}}
+  #flipName{position:relative;font-family:"Ma Shan Zheng",serif;
+    font-size:clamp(44px,11vw,84px);letter-spacing:.24em;margin-left:.24em;line-height:1.1;opacity:0}
+  #flipFx.to-yin #flipName{color:#ffd9c4;text-shadow:0 4px 34px rgba(0,0,0,.9),0 0 60px rgba(220,80,50,.65)}
+  #flipFx.to-yang #flipName{color:#fff6dd;text-shadow:0 4px 34px rgba(40,60,60,.65),0 0 60px rgba(255,214,120,.8)}
+  #flipSub{position:relative;font-size:13px;letter-spacing:.42em;margin-left:.42em;opacity:0;color:rgba(247,234,208,.92);
+    text-shadow:0 2px 14px rgba(0,0,0,.85)}
+  #flipFx.show #flipName,#flipFx.show #flipSub{animation:flipText 1.15s ease both}
+  @keyframes flipText{0%{opacity:0;transform:translateY(14px) scale(.96)}
+    34%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+  body.yin #poem{color:#f3d9c8;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 26px rgba(220,90,60,.45)}
+  body.yin #poemSub{color:rgba(243,217,200,.72)}
+  body.yin #layerBox{border-color:rgba(205,96,64,.42)}
+  body.yin #layerName{color:#ffb08a}
+  body.yin #dock{border-color:rgba(205,96,64,.45);
+    background:linear-gradient(180deg,rgba(30,14,18,.72),rgba(14,7,12,.84))}
+  body.yin #infoCard{border-color:rgba(205,96,64,.5);
+    background:linear-gradient(180deg,rgba(30,14,18,.82),rgba(14,7,12,.9))}
+  body.yin #infoTitle{color:#ffb08a}
+  body.yin #jade{background:radial-gradient(circle at 34% 28%,#f2c9b8 0%,#b85a44 38%,#6e2418 78%,#421208 100%);
+    box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 18px rgba(220,90,60,.5),inset 0 0 0 4px rgba(255,255,255,.12)}
+  body.yin #jadeLabel{border-color:rgba(205,96,64,.55);color:#ffd9c4}
+  #toast{top:calc(80px + env(safe-area-inset-top,0px))}
+  .pillBar{top:calc(80px + env(safe-area-inset-top,0px))}
+  @media (max-width:900px){
+    #hudTL{top:calc(80px + env(safe-area-inset-top,0px))}
+    #hudTR{top:calc(80px + env(safe-area-inset-top,0px))}
+    .worldBtn{font-size:13.5px;padding:5px 11px 6px;letter-spacing:.12em}
+    #taijiBtn{width:38px;height:38px}
+    #taijiBtn svg{width:34px;height:34px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    body.flipping #map{animation:none}
+    #taijiBtn svg{transition:none}
+    #flipFx.show .wash,#flipFx.show #flipName,#flipFx.show #flipSub{animation-duration:.3s}
+  }
+
   @media (max-width:640px){
     #hudTL{left:10px;max-width:calc(100vw - 104px)}
     #layerBox{padding:8px 11px 6px}
@@ -383,14 +462,14 @@
   }
 </style>
 </head>
-<body class="ui-open">
+<body class="ui-open day">
 <canvas id="stars" aria-hidden="true"></canvas>
-<div id="map" aria-label="真实世界地图：从太空俯瞰地球，放大穿过云层，抵达城市街道与建筑。点按地图任意处查看落点信息。"></div>
+<div id="map" aria-label="阴阳双界地球：阳仪山河人间是真实地球，阴仪葬帝古星是遮天小说中的古星。点太极开关翻面，放大穿过云层抵达街道与秘境，点按地图任意处查看落点信息。"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <div class="chrome from-top" id="hudTL">
-  <p id="poem">天圆如张盖 · 地方如棋局</p>
-  <p id="poemSub">俯 仰 天 地 · 一 念 千 里</p>
+  <p id="poem">阳仪 · 山河人间</p>
+  <p id="poemSub">天 圆 如 张 盖 · 地 方 如 棋 局</p>
   <div id="layerBox">
     <div id="layerName">太虚 · 星球</div>
     <div id="layerDesc">浑天仪中，蔚蓝星球缓缓自转</div>
@@ -416,10 +495,25 @@
   <button class="round" id="zoomIn" aria-label="放大">＋</button>
   <div id="sliderWrap"><input id="zoomSlider" type="range" min="50" max="1800" value="140" aria-label="缩放"></div>
   <button class="round" id="zoomOut" aria-label="缩小">－</button>
-  <button class="round" id="reset" aria-label="回到太空"><small>回太空</small></button>
+  <button class="round" id="reset" aria-label="回到太空"><small id="resetLabel">回太空</small></button>
 </div>
 
-<div id="hint">双指捏合穿云而下 · 点地图落点 · 点玉佩收起卷轴</div>
+<div id="worldSwitch" role="group" aria-label="阴阳两界切换">
+  <button class="worldBtn on" id="worldYang" aria-pressed="true"><small>阳 仪</small>山河人间</button>
+  <button id="taijiBtn" aria-label="翻面阴阳两界">
+    <svg id="taijiSvg" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="47" fill="#f3e9d2"/>
+      <path d="M50 3 a47 47 0 0 1 0 94 a23.5 23.5 0 0 1 0-47 a23.5 23.5 0 0 0 0-47z" fill="#161a22"/>
+      <circle cx="50" cy="26.5" r="7.5" fill="#161a22"/>
+      <circle cx="50" cy="73.5" r="7.5" fill="#f3e9d2"/>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(212,175,90,.9)" stroke-width="3"/>
+    </svg>
+  </button>
+  <button class="worldBtn" id="worldYin" aria-pressed="false"><small>阴 仪</small>葬帝古星</button>
+</div>
+<div id="flipFx" aria-hidden="true"><div class="wash"></div><div id="flipName"></div><div id="flipSub"></div></div>
+
+<div id="hint">点太极翻面阴阳 · 双指捏合穿云而下 · 点玉佩收起卷轴</div>
 <div id="toast" role="status"></div>
 
 <div class="pillBar" id="tourBar">
@@ -466,7 +560,7 @@
     <button class="dbtn" id="fullBtn">全屏沉浸</button>
     <button class="dbtn" id="randomBtn">云游一处</button>
     <button class="dbtn" id="copyViewBtn">复制视角</button>
-    <button class="dbtn" id="dayNight" aria-label="切换昼夜">☀ 白昼</button>
+    <button class="dbtn" id="dayNight" aria-label="切换昼夜">☾ 夜幕</button>
     <button class="dbtn" id="reset2" aria-label="回到太空">↺ 回太空</button>
   </div>
   <div id="tabs" role="tablist">
@@ -481,7 +575,7 @@
   <div class="panel" id="panel-layers">
     <div class="togGrid" id="togGrid"></div>
     <div id="xianRow">
-      <label for="xianSlider">仙气浓度</label>
+      <label for="xianSlider" id="xianLabel">仙气浓度</label>
       <input id="xianSlider" type="range" min="0" max="150" value="100" aria-label="仙气浓度">
       <span id="xianVal">云雾缭绕</span>
     </div>
@@ -571,8 +665,46 @@ var PLACES=[
  {id:'grandcanyon',name:'大峡谷',cat:'奇观',lon:-112.112,lat:36.106,zoom:11.4,pitch:52,bearing:-16,label:'大峡谷', desc:'科罗拉多河切开大地，岩层写满亿万年。'},
  {id:'sydney',  name:'悉尼',  cat:'奇观',lon:151.215, lat:-33.857, zoom:15.8, pitch:56, bearing:26,  label:'悉尼 · 歌剧院', desc:'白帆临海，南半球的明珠。'}
 ];
-var CATS=['全部','古都','仙山','秘境','奇观'];
-var TOUR_IDS=['changan','huashan','jiangnan','zhangjiajie','penglai','kyoto','paris','cairo'];
+/* 阴仪 · 葬帝古星：以《遮天》地球（葬帝星）为蓝本，秘境按真实经纬度分布，
+   与阳面山河人间同坐标对应——同一座山，阳面是风景，阴面是禁地。 */
+var YIN_PLACES=[
+ {id:'yin-space',name:'古星',cat:'',lon:108,lat:32,zoom:0,pitch:0,bearing:0,label:'葬帝古星',desc:'帝尸葬于此星，上古大阵封天锁地，灵气枯竭的末法之地。'},
+ {id:'yin-taishan',name:'泰山',cat:'古地',lon:117.100,lat:36.255,zoom:13.4,pitch:52,bearing:-6,label:'泰山 · 九龙拉棺',desc:'九条黑龙拉着青铜古棺降临玉皇顶，五色祭坛开启星空古路，叶凡一行由此离开地球。云海之下，祭坛石纹在夜里泛着幽光。阳面对应山东泰山。'},
+ {id:'yin-kunlun',name:'昆仑',cat:'古地',lon:94.050,lat:35.650,zoom:9.2,pitch:50,bearing:-8,label:'昆仑 · 成仙地',desc:'九十九座龙山环抱成仙地，万龙巢与仙池藏于雪岭之下，帝阵残纹封锁天机，非大帝不可近。阳面对应昆仑山脉。'},
+ {id:'yin-hangu',name:'函谷关',cat:'古地',lon:110.880,lat:34.630,zoom:14.2,pitch:52,bearing:12,label:'函谷关 · 守星古阵',desc:'老子西出函谷，关城之下埋着守护地球的上古大阵阵眼，紫气东来时阵纹自鸣。黄土峡谷，一夫当关。阳面对应河南灵宝函谷关。'},
+ {id:'yin-penglai',name:'蓬莱',cat:'古地',lon:120.757,lat:37.826,zoom:14.6,pitch:52,bearing:20,label:'蓬莱 · 三仙山',desc:'蓬莱、方丈、瀛洲三仙山浮于渤海雾中，海外散修在此开辟洞府，海市蜃楼不过是护山大阵的投影。阳面对应山东蓬莱。'},
+ {id:'yin-qinling',name:'骊山',cat:'古地',lon:109.254,lat:34.385,zoom:14.4,pitch:54,bearing:-14,label:'骊山 · 秦皇陵',desc:'秦皇陵地宫以水银为江河、明珠为日月，兵马俑是守陵的石俑军阵，祖龙之气至今未散。阳面对应西安临潼。'},
+ {id:'yin-luolan',name:'楼兰',cat:'古地',lon:89.920,lat:40.520,zoom:11.6,pitch:50,bearing:16,label:'楼兰 · 古国遗迹',desc:'罗布泊畔的古国一夜消失，风沙之下埋着上古传送阵的残基，夜行人偶尔还能听见驼铃。阳面对应新疆罗布泊。'},
+ {id:'yin-sanxingdui',name:'三星堆',cat:'古地',lon:104.200,lat:30.000,zoom:14.2,pitch:52,bearing:-10,label:'三星堆 · 青铜神树',desc:'青铜神树通天，纵目面具凝视星空，古蜀文明与域外来客的痕迹在此交叠。阳面对应四川广汉三星堆。'},
+ {id:'yin-longhu',name:'龙虎山',cat:'道场',lon:116.980,lat:28.120,zoom:13.8,pitch:52,bearing:14,label:'龙虎山 · 天师道',desc:'张道陵在此炼丹成道，天师道祖庭镇压地底阴脉，丹霞赤壁如龙虎对峙。阳面对应江西龙虎山。'},
+ {id:'yin-wudang',name:'武当',cat:'道场',lon:111.004,lat:32.400,zoom:14,pitch:54,bearing:16,label:'武当 · 太极道场',desc:'张三丰晚年于此悟道，金殿雷火炼殿是引天雷淬体的异象，七十二峰暗合太极阵图。阳面对应湖北武当山。'},
+ {id:'yin-shushan',name:'蜀山',cat:'道场',lon:103.332,lat:29.601,zoom:13.2,pitch:52,bearing:-10,label:'蜀山 · 剑派',desc:'蜀地剑仙御剑青冥，金顶佛光之下藏着剑冢，夜里常有剑气冲霄而起。阳面对应峨眉山。'},
+ {id:'yin-songshan',name:'嵩山',cat:'道场',lon:112.960,lat:34.510,zoom:13.8,pitch:52,bearing:8,label:'嵩山 · 少林',desc:'达摩面壁九年，藏经阁深处供着佛门金身法相，塔林之下镇着一处魔窟入口。阳面对应河南嵩山少林寺。'},
+ {id:'yin-zhongnan',name:'终南山',cat:'道场',lon:108.980,lat:34.020,zoom:12.8,pitch:52,bearing:-16,label:'终南 · 隐修地',desc:'天下隐士半终南，山中洞府连着小世界碎片，云雾一起，山路便会自己改道。阳面对应陕西终南山。'},
+ {id:'yin-changbai',name:'长白山',cat:'道场',lon:128.060,lat:42.010,zoom:12.2,pitch:52,bearing:18,label:'长白 · 天池龙潭',desc:'天池是上古真龙栖居的龙潭，池底寒泉通幽冥，雾起时有龙影掠过水面。阳面对应吉林长白山天池。'},
+ {id:'yin-xueshan',name:'雪山',cat:'道场',lon:86.925,lat:27.988,zoom:11.8,pitch:54,bearing:-12,label:'喜马拉雅 · 雪山圣地',desc:'世界屋脊雪线之上灵气稀薄却纯净，佛门高僧在此坐化，舍利化作星辰。阳面对应珠穆朗玛峰。'},
+ {id:'yin-vatican',name:'梵蒂冈',cat:'神域',lon:12.453,lat:41.902,zoom:15.6,pitch:56,bearing:20,label:'梵蒂冈 · 教廷',desc:'教廷圣光笼罩圣彼得大教堂，天使军团的虚影沉睡于地底圣墓，信仰之力凝成光海。阳面对应梵蒂冈。'},
+ {id:'yin-olympus',name:'奥林匹斯',cat:'神域',lon:22.358,lat:40.085,zoom:12.6,pitch:52,bearing:-14,label:'奥林匹斯 · 诸神居所',desc:'希腊诸神的居所，云端神殿已成废墟，雷霆之力仍在山巅游走，登顶者会听见神谕回声。阳面对应希腊奥林匹斯山。'},
+ {id:'yin-jerusalem',name:'耶路撒冷',cat:'神域',lon:35.214,lat:31.778,zoom:14.8,pitch:54,bearing:10,label:'耶路撒冷 · 圣城',desc:'三教圣城，哭墙之下埋着上古圣战的断剑，信仰与怨念在此纠缠千年。阳面对应耶路撒冷老城。'},
+ {id:'yin-giza',name:'金字塔',cat:'神域',lon:31.134,lat:29.979,zoom:15.2,pitch:55,bearing:-24,label:'吉萨 · 法老陵',desc:'法老以金字塔为陵寝大阵，狮身人面像守望尼罗河，木乃伊在地宫深处等待复活之日。阳面对应埃及吉萨金字塔。'},
+ {id:'yin-bodh',name:'菩提迦耶',cat:'神域',lon:84.991,lat:24.696,zoom:14.4,pitch:52,bearing:6,label:'菩提迦耶 · 佛陀悟道地',desc:'佛陀于菩提树下悟道，恒河之水洗去业力，阿弥陀佛的信仰之光曾照亮此地。阳面对应印度菩提迦耶。'},
+ {id:'yin-fuji',name:'富士山',cat:'神域',lon:138.727,lat:35.361,zoom:11.6,pitch:50,bearing:8,label:'富士 · 高天原',desc:'雪顶之下封印着八岐大蛇的一颗头颅，樱花飘落时结界最弱，神社的注连绳年年更换。阳面对应日本富士山。'},
+ {id:'yin-stonehenge',name:'巨石阵',cat:'神域',lon:-1.826,lat:51.179,zoom:15,pitch:52,bearing:-18,label:'巨石阵 · 德鲁伊祭坛',desc:'巨石按星辰轨迹排列，是德鲁伊沟通天地的祭坛，夏至日出时整座石阵会发出低鸣。阳面对应英国巨石阵。'},
+ {id:'yin-bermuda',name:'百慕大',cat:'禁区',lon:-71.000,lat:27.000,zoom:6.2,pitch:42,bearing:0,label:'百慕大 · 魔鬼三角',desc:'海底沉着上古战船与传送阵残骸，磁场紊乱、雾墙吞船，是古星海域的生命禁区。阳面对应大西洋百慕大三角。'},
+ {id:'yin-atlantis',name:'亚特兰蒂斯',cat:'禁区',lon:-30.000,lat:35.000,zoom:6.2,pitch:42,bearing:0,label:'亚特兰蒂斯 · 沉没古城',desc:'大西洋底的失落文明，古城穹顶在深海发着微光，海族后裔守着不让凡人靠近。阳面对应亚速尔群岛外海。'},
+ {id:'yin-easter',name:'复活节岛',cat:'禁区',lon:-109.350,lat:-27.110,zoom:12.4,pitch:52,bearing:16,label:'复活节岛 · 石像阵',desc:'摩艾石像面朝内陆列阵，是上古守岛大阵的阵脚，石像的眼眶曾嵌着星辰石。阳面对应复活节岛。'},
+ {id:'yin-maya',name:'玛雅',cat:'禁区',lon:-89.568,lat:20.683,zoom:14.6,pitch:54,bearing:-12,label:'奇琴伊察 · 玛雅祭坛',desc:'羽蛇神金字塔的阶梯影子在春分化作巨蛇，玛雅历法记录着星空古路的开启周期。阳面对应墨西哥奇琴伊察。'},
+ {id:'yin-tongus',name:'通古斯',cat:'禁区',lon:101.950,lat:60.920,zoom:10.6,pitch:50,bearing:14,label:'通古斯 · 天外坠落',desc:'天外之物坠落夷平整片森林，世人以为是陨石，修士却知道那是一具星骸残片。阳面对应西伯利亚通古斯。'},
+ {id:'yin-sahara',name:'撒哈拉',cat:'禁区',lon:10.000,lat:23.500,zoom:6.4,pitch:44,bearing:0,label:'撒哈拉 · 死亡之海',desc:'黄沙之下埋着干涸的古河道与失落王国，沙暴是守护大阵的呼吸，海市蜃楼引人入死地。阳面对应撒哈拉沙漠。'},
+ {id:'yin-antarctica',name:'南极',cat:'禁区',lon:0.000,lat:-78.000,zoom:3.4,pitch:36,bearing:0,label:'南极 · 冰封禁区',desc:'万年冰盖之下封印着太古生物与坠落的星骸，极夜之中，冰层深处透出幽蓝的光。阳面对应南极大陆。'}
+];
+PLACES.forEach(function(p){p.world='yang'});
+YIN_PLACES.forEach(function(p){p.world='yin'});
+var ALL_PLACES=PLACES.concat(YIN_PLACES);
+var CATS_YANG=['全部','古都','仙山','秘境','奇观'];
+var CATS_YIN=['全部','古地','道场','神域','禁区'];
+var TOUR_IDS_YANG=['changan','huashan','jiangnan','zhangjiajie','penglai','kyoto','paris','cairo'];
+var TOUR_IDS_YIN=['yin-taishan','yin-kunlun','yin-hangu','yin-longhu','yin-penglai','yin-vatican','yin-olympus','yin-giza'];
 var LAYERS=[
  {max:2.6, zoom:1.4,  name:'太虚 · 星球', desc:'浑天仪中，蔚蓝星球缓缓自转',       seg:'太虚'},
  {max:5.6, zoom:4.3,  name:'九霄 · 云层', desc:'穿云破雾，云海在脚下翻涌',         seg:'云层'},
@@ -580,7 +712,20 @@ var LAYERS=[
  {max:13,  zoom:11.2, name:'城镇 · 大路', desc:'大路通衢，城郭灯火渐次亮起',       seg:'城镇'},
  {max:99,  zoom:16,   name:'屋舍 · 人间', desc:'真实街道与屋舍，炊烟袅袅入云端',   seg:'屋舍'}
 ];
+var YIN_LAYERS=[
+ {max:2.6, zoom:1.4,  name:'葬帝 · 古星', desc:'血月当空，帝尸葬于此星，大阵封天', seg:'古星'},
+ {max:5.6, zoom:4.3,  name:'禁雾 · 云层', desc:'遮天蔽日的阴雾，掩着上古阵纹',     seg:'禁雾'},
+ {max:9.2, zoom:7.6,  name:'荒山 · 大地', desc:'龙脉枯竭，禁区雾圈星罗棋布',       seg:'荒山'},
+ {max:13,  zoom:11.2, name:'古城 · 遗迹', desc:'古阵残基与星空古路纵横交错',       seg:'古城'},
+ {max:99,  zoom:16,   name:'残垣 · 人间', desc:'末法时代的人间，修士隐于市井',     seg:'残垣'}
+];
 function layerIdx(z){for(var i=0;i<LAYERS.length;i++)if(z<LAYERS[i].max)return i;return 4}
+function isYin(){return worldMode==='yin'}
+function curPlaces(){return isYin()?YIN_PLACES:PLACES}
+function curCats(){return isYin()?CATS_YIN:CATS_YANG}
+function curLayers(){return isYin()?YIN_LAYERS:LAYERS}
+function curTourIds(){return isYin()?TOUR_IDS_YIN:TOUR_IDS_YANG}
+function isSpacePlace(p){return p.id==='space'||p.id==='yin-space'}
 function pitchForZoom(z){
   if(z<6)return 0;
   if(z<10)return lerp(0,34,(z-6)/4);
@@ -598,12 +743,17 @@ function fmtAlt(z){
   if(km>=1)return km.toFixed(1)+' 公里';
   return Math.round(km*1000)+' 米';
 }
-function placeById(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i];return null}
+function placeById(id){for(var i=0;i<ALL_PLACES.length;i++)if(ALL_PLACES[i].id===id)return ALL_PLACES[i];return null}
 
 /* ---------------- shared state ---------------- */
 var map=null, mapReady=false, lastInteract=performance.now(), flying=false;
-var dayMode=false;
-var layerState={clouds:true,stars:true,rings:true,silk:true,b3d:true,labels:true};
+/* 阴阳双界：worldMode 'yang'=山河人间（真实地球） / 'yin'=葬帝古星（遮天古星）
+   链接带 #yin 可直接进入阴面，方便分享给朋友。 */
+var worldMode=(window.location.hash||'').indexOf('yin')>=0?'yin':'yang';
+var yangDay=true;            /* 阳面的昼夜偏好，翻回阳面时恢复 */
+var dayMode=true;            /* 当前是否白昼（阴面恒为长夜） */
+var flipping=false, taijiRot=0;
+var layerState={clouds:true,stars:true,rings:true,silk:true,b3d:true,labels:true,imagery:true,zones:true};
 var xianqi=1;
 var favorites=[];
 var recents=[];
@@ -624,7 +774,8 @@ function cleanSavedItem(f){
     lon:lon,lat:lat,
     zoom:clamp(isFinite(f.zoom)?+f.zoom:14,0.5,18),
     desc:String(f.desc||'').slice(0,160),
-    placeId:pid
+    placeId:pid,
+    world:f.world==='yin'?'yin':'yang'
   };
 }
 function cleanSavedList(arr,max){
@@ -798,7 +949,10 @@ function drawStars(t){
   var zoom=map?map.getZoom():1.4;
   var fade=(1-smooth(2.6,5.2,zoom))*clamp(0.25+0.75*xianqi,0,1);
   if(fade<=0.02)return;
-  [[0.2,0.24,0.42,'rgba(64,110,160,'],[0.82,0.16,0.36,'rgba(120,90,170,'],[0.62,0.8,0.4,'rgba(30,110,120,']].forEach(function(n){
+  (isYin()
+    ?[[0.2,0.24,0.42,'rgba(150,50,40,'],[0.82,0.16,0.36,'rgba(90,40,80,'],[0.62,0.8,0.4,'rgba(40,70,80,']]
+    :[[0.2,0.24,0.42,'rgba(64,110,160,'],[0.82,0.16,0.36,'rgba(120,90,170,'],[0.62,0.8,0.4,'rgba(30,110,120,']]
+  ).forEach(function(n){
     var r=Math.max(VW,VH)*n[2];
     var gr=starCtx.createRadialGradient(VW*n[0],VH*n[1],0,VW*n[0],VH*n[1],r);
     gr.addColorStop(0,n[3]+(0.15*fade)+')');gr.addColorStop(1,n[3]+'0)');
@@ -814,9 +968,10 @@ function drawStars(t){
   var mx=VW*0.87,my=VH*0.13,mr=Math.min(VW,VH)*0.034;
   starCtx.save();starCtx.globalAlpha=fade;
   var mg=starCtx.createRadialGradient(mx,my,0,mx,my,mr*4.2);
-  mg.addColorStop(0,'rgba(220,232,255,0.32)');mg.addColorStop(1,'rgba(220,232,255,0)');
+  if(isYin()){mg.addColorStop(0,'rgba(230,110,80,0.4)');mg.addColorStop(1,'rgba(230,110,80,0)')}
+  else{mg.addColorStop(0,'rgba(220,232,255,0.32)');mg.addColorStop(1,'rgba(220,232,255,0)')}
   starCtx.fillStyle=mg;starCtx.beginPath();starCtx.arc(mx,my,mr*4.2,0,6.29);starCtx.fill();
-  starCtx.fillStyle='#eef2e4';
+  starCtx.fillStyle=isYin()?'#d88a6a':'#eef2e4';   /* 阴面血月 */
   starCtx.beginPath();starCtx.arc(mx,my,mr,0,6.29);starCtx.fill();
   starCtx.fillStyle='rgba(170,182,170,0.5)';
   [[-0.3,-0.2,0.2],[0.25,0.3,0.15],[0.05,-0.45,0.12]].forEach(function(c){
@@ -841,20 +996,22 @@ function drawFx(t){
       fx.beginPath();fx.ellipse(0,0,rx,ry,0,0,6.29);fx.stroke();
       fx.restore();
     }
-    ring(R*1.14,R*1.14,0,1.4,'rgba(212,175,90,0.7)');
-    ring(R*1.14,R*0.33,-0.42+Math.sin(rot)*0.05,2.2,'rgba(232,196,110,0.9)');
-    ring(R*1.14,R*0.33,1.15,1.4,'rgba(212,175,90,0.5)');
-    ring(R*1.24,R*1.24,0,1,'rgba(212,175,90,0.38)',[3,9]);
+    var ringGold=isYin()?'rgba(255,150,110,':'rgba(212,175,90,';
+    var ringBright=isYin()?'rgba(255,180,140,':'rgba(232,196,110,';
+    ring(R*1.14,R*1.14,0,1.4,ringGold+'0.7)');
+    ring(R*1.14,R*0.33,-0.42+Math.sin(rot)*0.05,2.2,ringBright+'0.9)');
+    ring(R*1.14,R*0.33,1.15,1.4,ringGold+'0.5)');
+    ring(R*1.24,R*1.24,0,1,ringGold+'0.38)',[3,9]);
     for(var m=0;m<48;m++){
       var a=m/48*Math.PI*2+rot, lng=m%12===0;
-      fx.strokeStyle='rgba(232,196,110,'+(lng?0.95:0.5)+')';fx.lineWidth=lng?2:1;
+      fx.strokeStyle=ringBright+(lng?0.95:0.5)+')';fx.lineWidth=lng?2:1;
       fx.beginPath();
       fx.moveTo(Math.cos(a)*R*1.14,Math.sin(a)*R*1.14);
       fx.lineTo(Math.cos(a)*R*(lng?1.205:1.17),Math.sin(a)*R*(lng?1.205:1.17));
       fx.stroke();
     }
     if(VW>=640){
-      fx.fillStyle='rgba(255,233,176,0.95)';
+      fx.fillStyle=isYin()?'rgba(255,205,180,0.95)':'rgba(255,233,176,0.95)';
       fx.font='600 '+Math.max(13,R*0.055)+'px "Noto Serif SC",serif';
       fx.textAlign='center';fx.textBaseline='middle';
       ['青龙','白虎','朱雀','玄武'].forEach(function(b,i){
@@ -878,7 +1035,7 @@ function drawFx(t){
       var x=((cl.x+drift*(0.4+cl.depth))%1.5-0.25)*VW;
       var y=cl.y*VH+Math.sin(t*0.0002+cl.ph)*(REDUCED?0:9);
       var w=Math.min(VW,VH)*0.62*cl.s*grow*cl.depth+90;
-      var a=env*(0.15+0.48*cl.depth)*(dayMode?0.95:0.78);
+      var a=env*(0.15+0.48*cl.depth)*(dayMode?0.95:0.78)*(isYin()?0.5:1);
       fx.globalAlpha=clamp(a,0,0.88);
       fx.drawImage(cloudSprite,x-w/2,y-w*0.27,w,w*0.53);
     }
@@ -886,15 +1043,16 @@ function drawFx(t){
     var white=smooth(3.4,4.6,zoom)*(1-smooth(5.2,6.6,zoom))*clamp(xianqi,0,1);
     if(white>0.02){
       var g=fx.createRadialGradient(VW/2,VH/2,0,VW/2,VH/2,Math.max(VW,VH)*0.72);
-      g.addColorStop(0,'rgba(240,246,252,'+(0.30*white)+')');
-      g.addColorStop(1,'rgba(240,246,252,0)');
+      var mist=isYin()?'rgba(52,26,34,':'rgba(240,246,252,';
+      g.addColorStop(0,mist+(0.30*white)+')');
+      g.addColorStop(1,mist+'0)');
       fx.fillStyle=g;fx.fillRect(0,0,VW,VH);
     }
   }
   /* cranes at town level */
   var bA=smooth(9,11.5,zoom)*clamp(xianqi,0,1);
   if(bA>0.03&&!REDUCED){
-    fx.strokeStyle='rgba(240,246,250,'+(0.75*bA)+')';
+    fx.strokeStyle=isYin()?'rgba(12,10,16,'+(0.85*bA)+')':'rgba(240,246,250,'+(0.75*bA)+')';
     fx.lineWidth=2;fx.lineCap='round';
     for(var b=0;b<5;b++){
       var bx=((t*(0.016+b*0.003)*0.001+b*0.23)%1.3-0.15)*VW;
@@ -911,10 +1069,10 @@ function drawFx(t){
   var dA=(0.22+0.78*smooth(7,13,zoom))*clamp(xianqi,0,1.2);
   if(dA>0.02)for(var j=0;j<DUST.length;j++){
     var d=DUST[j];
-    var yy=REDUCED?d.y:((d.y+t*d.sp*0.001)%1);
+    var yy=REDUCED?d.y:(isYin()?1-((d.y+t*d.sp*0.0016)%1):((d.y+t*d.sp*0.001)%1));
     var xx=d.x+(REDUCED?0:Math.sin(t*0.0006+d.ph)*0.012);
     var da=dA*(0.22+0.5*Math.abs(Math.sin(t*0.0012+d.ph)));
-    fx.fillStyle='rgba(255,222,150,'+clamp(da,0,0.85).toFixed(3)+')';
+    fx.fillStyle=(isYin()?'rgba(255,140,80,':'rgba(255,222,150,')+clamp(da,0,0.85).toFixed(3)+')';
     fx.beginPath();fx.arc(xx*VW,yy*VH,d.s,0,6.29);fx.fill();
   }
   /* gold square frame — 地方 */
@@ -926,7 +1084,8 @@ function drawFx(t){
     fx.stroke();
   });
   var vg=fx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*0.46,VW/2,VH/2,Math.max(VW,VH)*0.8);
-  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,dayMode?'rgba(30,50,60,0.16)':'rgba(2,6,14,0.4)');
+  vg.addColorStop(0,'rgba(0,0,0,0)');
+  vg.addColorStop(1,isYin()?'rgba(22,2,5,0.58)':(dayMode?'rgba(30,50,60,0.16)':'rgba(2,6,14,0.4)'));
   fx.fillStyle=vg;fx.fillRect(0,0,VW,VH);
 }
 
@@ -953,17 +1112,39 @@ var PALETTES={
     sky:{'sky-color':'#8fc3dd','horizon-color':'#dcefe9','fog-color':'#cfe4dd',
          'sky-horizon-blend':0.7,'horizon-fog-blend':0.6,'fog-ground-blend':0.4,'atmosphere-blend':0.7},
     hillShadow:'rgba(70,90,70,0.45)',hillLight:'rgba(255,255,255,0.5)'
+  },
+  /* 阴仪 · 葬帝古星：灰烬大地、深渊之海、余烬古道 */
+  yin:{
+    land:'#191b16',residential:'#1e1b17',park:'#14231c',wood:'#101f18',grass:'#1a2a1e',
+    ice:'#8fa5ab',wetland:'#12262a',sand:'#4a3f2a',water:'#04141f',waterway:'#1e5a66',
+    building:'#2a241e',b3d:['#241d18','#4a3423','#7a4a28'],
+    casing:'#0a0c0a',minor:'#3d4438',street:'#5a5a48',secondary:'#8a6a34',major:'#b06a28',
+    path:'#44503e',rail:'#333a3a',boundary:'rgba(190,80,56,0.7)',boundary3:'rgba(190,80,56,0.3)',
+    label:'#e8dcc8',halo:'rgba(8,4,6,0.9)',waterLabel:'#6fa8b8',poi:'#b8a888',
+    sky:{'sky-color':'#020408','horizon-color':'#2a1418','fog-color':'#0d0f14',
+         'sky-horizon-blend':0.7,'horizon-fog-blend':0.65,'fog-ground-blend':0.45,'atmosphere-blend':0.9},
+    hillShadow:'rgba(0,0,0,0.72)',hillLight:'rgba(255,180,120,0.22)'
   }
 };
 function applyPalette(){
   if(!mapReady)return;
-  var P=dayMode?PALETTES.day:PALETTES.night;
+  var P=isYin()?PALETTES.yin:(dayMode?PALETTES.day:PALETTES.night);
   var layers=map.getStyle().layers||[];
   layers.forEach(function(l){
     var id=l.id;
     function set(prop,val){try{map.setPaintProperty(id,prop,val)}catch(e){}}
     if(l.type==='background'){set('background-color',P.land);return}
-    if(id==='natural_earth'){set('raster-opacity',dayMode?0.32:0.42);return}
+    if(id==='natural_earth'){set('raster-opacity',isYin()?0.16:(dayMode?0.32:0.42));return}
+    if(id==='satellite'){
+      /* 阳面：卫星实景，真实地貌与环境风貌一一对应；
+         阴面：同一片大地只剩去色压暗的残影，如古星遗蜕。 */
+      set('raster-opacity',!layerState.imagery?0:(isYin()?0.36:(dayMode?0.94:0.8)));
+      set('raster-saturation',isYin()?-0.88:0.08);
+      set('raster-brightness-max',isYin()?0.52:1);
+      set('raster-contrast',isYin()?0.16:0.04);
+      set('raster-fade-duration',300);
+      return;
+    }
     if(id==='hillshade'){
       set('hillshade-shadow-color',P.hillShadow);
       set('hillshade-highlight-color',P.hillLight);
@@ -1012,16 +1193,33 @@ function applyPalette(){
     }
   });
   try{map.setSky(P.sky)}catch(e){}
-  try{map.setLight({anchor:'viewport',color:dayMode?'#fff4dc':'#ffe2b0',intensity:dayMode?0.55:0.4,position:[1.4,210,32]})}catch(e){}
+  try{map.setLight({anchor:'viewport',
+    color:isYin()?'#ffb08a':(dayMode?'#fff4dc':'#ffe2b0'),
+    intensity:isYin()?0.34:(dayMode?0.55:0.4),position:[1.4,210,32]})}catch(e){}
 }
 function applyLayerToggles(){
   if(!mapReady)return;
   function vis(id,on){try{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none')}catch(e){}}
-  vis('silk-road',layerState.silk);
-  vis('silk-label',layerState.silk);
+  var yin=isYin();
+  /* 阳面丝绸之路 ⇄ 阴面星空古路，同一开关、两界各表一枝 */
+  vis('silk-road',!yin&&layerState.silk);
+  vis('silk-label',!yin&&layerState.silk);
+  vis('yin-route-glow',yin&&layerState.silk);
+  vis('yin-route',yin&&layerState.silk);
+  vis('yin-zone-fill',yin&&layerState.zones);
+  vis('yin-zone-line',yin&&layerState.zones);
   vis('building-3d',layerState.b3d);
-  LABEL_IDS.forEach(function(id){vis(id,layerState.labels)});
-  vis('place-label',layerState.labels);
+  /* 阴面隐去现代地名（城市/道路/POI），只留海名与秘境标注 */
+  LABEL_IDS.forEach(function(id){
+    var keepWater=id.indexOf('water_name')===0||id==='waterway_line_label';
+    vis(id,layerState.labels&&(!yin||keepWater));
+  });
+  vis('place-glow',!yin);
+  vis('place-dot',!yin);
+  vis('place-label',!yin&&layerState.labels);
+  vis('yin-glow',yin);
+  vis('yin-dot',yin);
+  vis('yin-label',yin&&layerState.labels);
 }
 
 function showFallback(msg){
@@ -1051,6 +1249,49 @@ function setMe(lon,lat){
   }
   meMarker.setLngLat([lon,lat]).addTo(map);
 }
+
+/* ---------------- 阴面地理：禁区雾圈与星空古路 ---------------- */
+function circlePolygon(lon,lat,rKm){
+  var pts=[],steps=56,dLat=rKm/111.32;
+  var dLon=rKm/(111.32*Math.max(0.18,Math.cos(lat*Math.PI/180)));
+  for(var i=0;i<=steps;i++){
+    var a=i/steps*Math.PI*2;
+    pts.push([lon+Math.cos(a)*dLon,clamp(lat+Math.sin(a)*dLat,-86,86)]);
+  }
+  return pts;
+}
+function gcLine(a,b,steps){
+  /* 大圆航线插值，让古路在星球上自然弯曲 */
+  function vec(p){
+    var la=p[1]*Math.PI/180,lo=p[0]*Math.PI/180;
+    return [Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];
+  }
+  var va=vec(a),vb=vec(b);
+  var dot=clamp(va[0]*vb[0]+va[1]*vb[1]+va[2]*vb[2],-1,1);
+  var ang=Math.acos(dot);
+  if(ang<0.0001)return [a,b];
+  var pts=[];
+  for(var i=0;i<=steps;i++){
+    var t=i/steps,s1=Math.sin((1-t)*ang)/Math.sin(ang),s2=Math.sin(t*ang)/Math.sin(ang);
+    var x=s1*va[0]+s2*vb[0],y=s1*va[1]+s2*vb[1],z=s1*va[2]+s2*vb[2];
+    pts.push([Math.atan2(y,x)*180/Math.PI,Math.asin(clamp(z,-1,1))*180/Math.PI]);
+  }
+  return pts;
+}
+var YIN_ZONE_R={'yin-kunlun':520,'yin-taishan':260,'yin-bermuda':900,'yin-atlantis':820,
+  'yin-antarctica':1500,'yin-sahara':950,'yin-giza':320,'yin-luolan':430,'yin-tongus':400,
+  'yin-qinling':250,'yin-vatican':190,'yin-fuji':230,'yin-xueshan':330};
+function yinZoneRadius(p){
+  if(YIN_ZONE_R[p.id])return YIN_ZONE_R[p.id];
+  return p.cat==='禁区'?620:(p.cat==='神域'?250:(p.cat==='道场'?210:270));
+}
+var YIN_ROUTES=[
+  ['yin-penglai','yin-taishan','yin-hangu','yin-qinling','yin-zhongnan','yin-shushan','yin-kunlun'],
+  ['yin-kunlun','yin-xueshan','yin-bodh','yin-jerusalem','yin-giza','yin-vatican','yin-olympus','yin-stonehenge'],
+  ['yin-taishan','yin-fuji','yin-easter','yin-maya','yin-bermuda','yin-atlantis','yin-vatican'],
+  ['yin-longhu','yin-wudang','yin-songshan','yin-hangu'],
+  ['yin-changbai','yin-tongus','yin-kunlun']
+];
 
 /* ---------------- map init ---------------- */
 var suppressClickUntil=0;
@@ -1111,7 +1352,7 @@ function initMap(){
     var lon=((e.lngLat.lng+540)%360)-180, lat=e.lngLat.lat;
     if(measureMode){addMeasurePoint(lon,lat);return}
     if(tour.active)return;
-    openInfo({lon:lon,lat:lat,title:'落点',desc:''});
+    openInfo({lon:lon,lat:lat,title:isYin()?'古星落点':'落点',desc:'',world:worldMode});
     setUi(false);
   });
 
@@ -1132,6 +1373,15 @@ function initMap(){
       (map.getStyle().layers||[]).forEach(function(l){
         if(!beforeId&&l.id.indexOf('road_')===0)beforeId=l.id;
       });
+      /* 卫星实景：阳面真实地貌（Esri World Imagery），压在道路与标注之下 */
+      try{
+        map.addSource('imagery',{type:'raster',
+          tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+          tileSize:256,maxzoom:18,
+          attribution:'卫星影像 © Esri, Maxar, Earthstar Geographics'});
+        map.addLayer({id:'satellite',type:'raster',source:'imagery',
+          paint:{'raster-opacity':0.94,'raster-fade-duration':300}},beforeId||undefined);
+      }catch(e){}
       map.addLayer({id:'hillshade',type:'hillshade',source:'dem',
         paint:{'hillshade-exaggeration':0.55}},beforeId||undefined);
       map.setTerrain({source:'dem',exaggeration:1.1});
@@ -1166,7 +1416,7 @@ function initMap(){
                 'text-offset':[0,1.15],'text-anchor':'top','text-allow-overlap':false},
         paint:{'text-color':'#ffe9b0','text-halo-color':'rgba(6,18,32,0.88)','text-halo-width':1.6}});
       map.on('click','place-dot',function(e){
-        if(measureMode||tour.active)return;
+        if(measureMode||tour.active||isYin())return;
         suppressClickUntil=performance.now()+150;
         var id=e.features&&e.features[0]&&e.features[0].properties.id;
         var p=placeById(id);
@@ -1174,6 +1424,75 @@ function initMap(){
       });
       map.on('mouseenter','place-dot',function(){map.getCanvas().style.cursor='pointer'});
       map.on('mouseleave','place-dot',function(){map.getCanvas().style.cursor=''});
+    }catch(e){}
+    /* 阴仪 · 葬帝古星图层：秘境标记 / 禁区雾圈 / 星空古路 */
+    try{
+      var yinFeats=YIN_PLACES.filter(function(p){return !isSpacePlace(p)}).map(function(p){
+        return {type:'Feature',properties:{id:p.id,name:p.name,cat:p.cat},
+                geometry:{type:'Point',coordinates:[p.lon,p.lat]}};
+      });
+      map.addSource('yin-places',{type:'geojson',data:{type:'FeatureCollection',features:yinFeats}});
+      var catColor=['match',['get','cat'],
+        '古地','#ffd682','道场','#7fd8b8','神域','#c9a8ff','禁区','#ff7a5c','#ffe9b0'];
+      map.addLayer({id:'yin-glow',type:'circle',source:'yin-places',minzoom:1.6,maxzoom:14,
+        paint:{'circle-radius':['interpolate',['linear'],['zoom'],2,9,10,16],
+               'circle-color':catColor,'circle-opacity':0.3,'circle-blur':0.75}});
+      map.addLayer({id:'yin-dot',type:'circle',source:'yin-places',minzoom:1.6,maxzoom:14,
+        paint:{'circle-radius':4.4,'circle-color':catColor,
+               'circle-stroke-color':'#2a0f0c','circle-stroke-width':1.6}});
+      map.addLayer({id:'yin-label',type:'symbol',source:'yin-places',minzoom:2.2,maxzoom:14,
+        layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':13,
+                'text-offset':[0,1.15],'text-anchor':'top','text-allow-overlap':false},
+        paint:{'text-color':'#f3d9c8','text-halo-color':'rgba(20,4,6,0.92)','text-halo-width':1.7}});
+      map.on('click','yin-dot',function(e){
+        if(measureMode||tour.active||!isYin())return;
+        suppressClickUntil=performance.now()+150;
+        var id=e.features&&e.features[0]&&e.features[0].properties.id;
+        var p=placeById(id);
+        if(p){flyToPlace(p);openInfo(placeInfo(p));setUi(false)}
+      });
+      map.on('mouseenter','yin-dot',function(){map.getCanvas().style.cursor='pointer'});
+      map.on('mouseleave','yin-dot',function(){map.getCanvas().style.cursor=''});
+      /* 禁区雾圈：以秘境为心的阵纹圆域 */
+      var zoneFeats=YIN_PLACES.filter(function(p){return !isSpacePlace(p)}).map(function(p){
+        return {type:'Feature',properties:{id:p.id,cat:p.cat},
+          geometry:{type:'Polygon',coordinates:[circlePolygon(p.lon,p.lat,yinZoneRadius(p))]}};
+      });
+      map.addSource('yin-zones',{type:'geojson',data:{type:'FeatureCollection',features:zoneFeats}});
+      map.addLayer({id:'yin-zone-fill',type:'fill',source:'yin-zones',maxzoom:11,
+        paint:{'fill-color':['match',['get','cat'],
+                 '禁区','rgba(170,44,32,0.17)','神域','rgba(120,90,200,0.12)',
+                 '道场','rgba(60,160,140,0.10)','rgba(212,175,90,0.10)'],
+               'fill-opacity':['interpolate',['linear'],['zoom'],2,1,8,0.75,11,0]}});
+      map.addLayer({id:'yin-zone-line',type:'line',source:'yin-zones',maxzoom:11.5,
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':['match',['get','cat'],
+                 '禁区','rgba(255,110,80,0.85)','神域','rgba(201,168,255,0.75)',
+                 '道场','rgba(127,216,184,0.7)','rgba(255,214,130,0.75)'],
+               'line-width':1.5,'line-dasharray':[3,2.2],
+               'line-opacity':['interpolate',['linear'],['zoom'],2,0.95,9,0.8,11.5,0]}});
+      /* 星空古路：五色祭坛与各秘境之间的上古传送阵纹 */
+      var routeFeats=YIN_ROUTES.map(function(seq){
+        var coords=[];
+        for(var i=1;i<seq.length;i++){
+          var a=placeById(seq[i-1]),b=placeById(seq[i]);
+          if(!a||!b)continue;
+          var seg=gcLine([a.lon,a.lat],[b.lon,b.lat],42);
+          coords=coords.concat(i===1?seg:seg.slice(1));
+        }
+        return {type:'Feature',properties:{},
+          geometry:{type:'LineString',coordinates:coords}};
+      });
+      map.addSource('yin-routes',{type:'geojson',data:{type:'FeatureCollection',features:routeFeats}});
+      map.addLayer({id:'yin-route-glow',type:'line',source:'yin-routes',minzoom:1.8,maxzoom:10.5,
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':'rgba(255,120,70,0.35)','line-width':5,'line-blur':4,
+               'line-opacity':['interpolate',['linear'],['zoom'],1.8,0,2.8,0.9,9,0.9,10.5,0]}});
+      map.addLayer({id:'yin-route',type:'line',source:'yin-routes',minzoom:1.8,maxzoom:10.5,
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':'#ffb08a','line-width':['interpolate',['linear'],['zoom'],3,1.3,8,2.6],
+               'line-dasharray':[2,1.7],
+               'line-opacity':['interpolate',['linear'],['zoom'],1.8,0,2.8,0.95,9,0.95,10.5,0]}});
     }catch(e){}
     /* measure layers */
     try{
@@ -1201,7 +1520,20 @@ function initMap(){
 }
 
 /* ---------------- flight & HUD ---------------- */
-function placeInfo(p){return {lon:p.lon,lat:p.lat,title:p.label,desc:p.desc,placeId:p.id,zoom:p.zoom}}
+function placeInfo(p){return {lon:p.lon,lat:p.lat,title:p.label,desc:p.desc,placeId:p.id,zoom:p.zoom,world:p.world}}
+/* 跨界前往：先翻面阴阳，再御剑抵达 */
+function gotoPlace(p,after){
+  function go(){
+    flyToPlace(p);
+    if(!isSpacePlace(p))openInfo(placeInfo(p));
+    setUi(false);
+    if(after)after();
+  }
+  if(p.world&&p.world!==worldMode){
+    setWorld(p.world);
+    setTimeout(go,REDUCED?60:1040);
+  }else go();
+}
 function pushRecent(item){
   recents=recents.filter(function(r){return r.key!==item.key});
   recents.unshift(item);
@@ -1214,15 +1546,15 @@ function flyToPlace(p,opts){
   opts=opts||{};
   if(tour.active&&!opts.fromTour)exitTour();
   lastInteract=performance.now();flying=true;hideHint();
-  if(p.id==='space'){
+  if(isSpacePlace(p)){
     map.flyTo({center:[108,32],zoom:fitZoom(),pitch:0,bearing:0,
       duration:REDUCED?600:3400,curve:1.35,essential:true});
     closeInfo();
   }else{
     map.flyTo({center:[p.lon,p.lat],zoom:p.zoom,pitch:p.pitch,bearing:p.bearing,
       duration:REDUCED?600:4600,curve:1.42,speed:0.9,essential:true});
-    if(!opts.quiet)toast('御剑前往 · '+p.label);
-    pushRecent({key:'p:'+p.id,name:p.label,lon:p.lon,lat:p.lat,zoom:p.zoom,desc:p.desc,placeId:p.id});
+    if(!opts.quiet)toast((isYin()?'踏入秘境 · ':'御剑前往 · ')+p.label);
+    pushRecent({key:'p:'+p.id,name:p.label,lon:p.lon,lat:p.lat,zoom:p.zoom,desc:p.desc,placeId:p.id,world:p.world});
   }
 }
 function flyToPoint(lon,lat,zoom,pitch,bearing){
@@ -1233,7 +1565,7 @@ function flyToPoint(lon,lat,zoom,pitch,bearing){
     bearing:bearing==null?map.getBearing():bearing,
     duration:REDUCED?500:3600,curve:1.4,essential:true});
 }
-function goSpace(){flyToPlace(PLACES[0])}
+function goSpace(){flyToPlace(curPlaces()[0])}
 
 var segBtns=[],chipBtns={};
 (function(){
@@ -1254,23 +1586,25 @@ var segBtns=[],chipBtns={};
 
 /* categories + chips */
 var activeCat='全部';
-function isFav(lon,lat,placeId){
+function isFav(lon,lat,placeId,world){
+  world=world||worldMode;
   return favorites.some(function(f){
+    if((f.world||'yang')!==world)return false;
     return (placeId&&f.placeId===placeId)||(Math.abs(f.lon-lon)<0.0005&&Math.abs(f.lat-lat)<0.0005);
   });
 }
 function renderChips(){
   var wrap=document.getElementById('chips');
   wrap.innerHTML='';chipBtns={};
-  PLACES.forEach(function(p){
-    if(p.id!=='space'&&activeCat!=='全部'&&p.cat!==activeCat)return;
+  curPlaces().forEach(function(p){
+    if(!isSpacePlace(p)&&activeCat!=='全部'&&p.cat!==activeCat)return;
     var b=document.createElement('button');
     b.className='chip';
-    b.innerHTML=(p.id!=='space'&&isFav(p.lon,p.lat,p.id)?'<span class="star">★</span>':'')+esc(p.name);
+    b.innerHTML=(!isSpacePlace(p)&&isFav(p.lon,p.lat,p.id,p.world)?'<span class="star">★</span>':'')+esc(p.name);
     b.setAttribute('aria-label','前往'+p.name);
     b.addEventListener('click',function(){
       flyToPlace(p);
-      if(p.id!=='space'){openInfo(placeInfo(p));setUi(false)}
+      if(!isSpacePlace(p)){openInfo(placeInfo(p));setUi(false)}
     });
     wrap.appendChild(b);chipBtns[p.id]=b;
   });
@@ -1279,13 +1613,14 @@ function renderChips(){
 function applyCatFilter(){
   if(!mapReady)return;
   var f=activeCat==='全部'?null:['==',['get','cat'],activeCat];
-  ['place-glow','place-dot','place-label'].forEach(function(id){
+  ['place-glow','place-dot','place-label','yin-glow','yin-dot','yin-label'].forEach(function(id){
     try{if(map.getLayer(id))map.setFilter(id,f)}catch(e){}
   });
 }
-(function(){
+function renderCats(){
   var catWrap=document.getElementById('cats');
-  CATS.forEach(function(c){
+  catWrap.innerHTML='';
+  curCats().forEach(function(c){
     var b=document.createElement('button');
     b.className='cat'+(c===activeCat?' on':'');
     b.textContent=c;
@@ -1296,8 +1631,9 @@ function applyCatFilter(){
     });
     catWrap.appendChild(b);
   });
-  renderChips();
-})();
+}
+renderCats();
+renderChips();
 
 var elLayer=document.getElementById('layerName'),
     elDesc=document.getElementById('layerDesc'),
@@ -1315,8 +1651,8 @@ function updateHud(){
   var li=layerIdx(z);
   if(li!==lastHudLayer){
     lastHudLayer=li;
-    elLayer.textContent=LAYERS[li].name;
-    elDesc.textContent=LAYERS[li].desc;
+    elLayer.textContent=curLayers()[li].name;
+    elDesc.textContent=curLayers()[li].desc;
     segBtns.forEach(function(b,i){b.classList.toggle('on',i===li)});
   }
   elAlt.textContent=fmtAlt(z);
@@ -1328,10 +1664,10 @@ function updateHud(){
   var deg=Math.round(((bearing%360)+360)%360);
   elBearing.textContent='面朝'+DIRS[Math.round(deg/45)%8]+' '+deg+'°';
   if(document.activeElement!==elSlider)elSlider.value=Math.round(z*100);
-  PLACES.forEach(function(p){
+  curPlaces().forEach(function(p){
     if(!chipBtns[p.id])return;
     var near;
-    if(p.id==='space')near=z<2.6;
+    if(isSpacePlace(p))near=z<2.6;
     else near=Math.abs(((p.lon-lon+540)%360)-180)<0.6&&Math.abs(p.lat-lat)<0.6&&Math.abs(p.zoom-z)<1.6;
     chipBtns[p.id].classList.toggle('on',near);
   });
@@ -1361,37 +1697,62 @@ document.getElementById('compass').addEventListener('click',function(){
 });
 var dayBtn=document.getElementById('dayNight');
 function setDay(on){
-  dayMode=on;
+  yangDay=on;
+  dayMode=!isYin()&&yangDay;
   document.body.classList.toggle('day',dayMode);
-  dayBtn.textContent=dayMode?'☾ 夜幕':'☀ 白昼';
+  dayBtn.textContent=isYin()?'☾ 血月':(dayMode?'☾ 夜幕':'☀ 白昼');
   applyPalette();
 }
-dayBtn.addEventListener('click',function(){setDay(!dayMode)});
+dayBtn.addEventListener('click',function(){
+  if(isYin()){toast('葬帝古星长夜无昼，唯血月当空。翻回山河人间再看白昼');return}
+  setDay(!yangDay);
+});
 
-/* ---------------- layer toggles + 仙气 ---------------- */
+/* ---------------- layer toggles + 仙气/煞气 ---------------- */
+var togBtns={};
+var TOG_LABELS={
+  yang:{clouds:['云海','穿云之雾'],stars:['星月','星海明月'],rings:['浑天仪','金环四象'],
+        silk:['丝绸之路','金色驼铃'],b3d:['3D 建筑','屋舍立体'],labels:['地名标注','山川城郭'],
+        imagery:['卫星实景','真实地貌'],zones:['禁区雾圈','阴面阵纹']},
+  yin:{clouds:['禁雾云海','遮天蔽日'],stars:['血月星海','帝星当空'],rings:['葬帝阵纹','四象镇封'],
+       silk:['星空古路','五色祭坛'],b3d:['古城遗迹','残垣断壁'],labels:['秘境标注','古星地名'],
+       imagery:['古星残影','地貌幽影'],zones:['禁区雾圈','阵纹圆域']}
+};
+function relabelToggles(){
+  var L=TOG_LABELS[worldMode];
+  Object.keys(togBtns).forEach(function(k){
+    if(L[k])togBtns[k].innerHTML=L[k][0]+'<small>'+L[k][1]+'</small>';
+  });
+}
+function updateXianVal(){
+  var val=document.getElementById('xianVal');
+  document.getElementById('xianLabel').textContent=isYin()?'煞气浓度':'仙气浓度';
+  val.textContent=isYin()
+    ?(xianqi<0.15?'煞气蛰伏':xianqi<0.6?'阴雾初起':xianqi<1.05?'阴雾弥漫':xianqi<1.35?'煞气逼人':'禁区降临')
+    :(xianqi<0.15?'清净无为':xianqi<0.6?'薄雾轻笼':xianqi<1.05?'云雾缭绕':xianqi<1.35?'仙气逼人':'云海翻腾');
+}
 (function(){
-  var defs=[
-    ['clouds','云海','穿云之雾'],['stars','星月','星海明月'],['rings','浑天仪','金环四象'],
-    ['silk','丝绸之路','金色驼铃'],['b3d','3D 建筑','屋舍立体'],['labels','地名标注','山川城郭']
-  ];
   var grid=document.getElementById('togGrid');
-  defs.forEach(function(d){
+  ['clouds','stars','rings','silk','b3d','labels','imagery','zones'].forEach(function(k){
     var b=document.createElement('button');
     b.className='tog on';b.setAttribute('aria-pressed','true');
-    b.innerHTML=d[1]+'<small>'+d[2]+'</small>';
     b.addEventListener('click',function(){
-      layerState[d[0]]=!layerState[d[0]];
-      b.classList.toggle('on',layerState[d[0]]);
-      b.setAttribute('aria-pressed',layerState[d[0]]?'true':'false');
+      layerState[k]=!layerState[k];
+      b.classList.toggle('on',layerState[k]);
+      b.setAttribute('aria-pressed',layerState[k]?'true':'false');
       applyLayerToggles();
+      applyPalette();
     });
     grid.appendChild(b);
+    togBtns[k]=b;
   });
-  var slider=document.getElementById('xianSlider'),val=document.getElementById('xianVal');
+  relabelToggles();
+  var slider=document.getElementById('xianSlider');
   slider.addEventListener('input',function(){
     xianqi=slider.value/100;
-    val.textContent=xianqi<0.15?'清净无为':xianqi<0.6?'薄雾轻笼':xianqi<1.05?'云雾缭绕':xianqi<1.35?'仙气逼人':'云海翻腾';
+    updateXianVal();
   });
+  updateXianVal();
 })();
 
 /* ---------------- copy helpers ---------------- */
@@ -1413,7 +1774,8 @@ function viewpointText(){
   if(!map)return '';
   var c=map.getCenter();
   var lon=((c.lng+540)%360)-180;
-  return '天圆地方视角 纬度 '+c.lat.toFixed(5)+' 经度 '+lon.toFixed(5)+
+  return '天圆地方视角 世界 '+(isYin()?'葬帝古星':'山河人间')+
+    ' 纬度 '+c.lat.toFixed(5)+' 经度 '+lon.toFixed(5)+
     ' 缩放 '+map.getZoom().toFixed(2)+' 方位 '+Math.round(map.getBearing())+
     ' 俯角 '+Math.round(map.getPitch());
 }
@@ -1440,6 +1802,16 @@ var infoFetchSeq=0;
 function fetchInfoExtras(pt,seq){
   var addrEl=document.getElementById('infoAddr');
   var wxCell=document.getElementById('infoWx'), sunCell=document.getElementById('infoSun');
+  if(isYin()){
+    /* 阴面不查真实天气，只标注阳面对应地名，照见两界同坐标 */
+    var revYin='https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=zh-CN&lat='+
+      pt.lat.toFixed(5)+'&lon='+pt.lon.toFixed(5);
+    fetch(revYin).then(function(r){return r.json()}).then(function(d){
+      if(seq!==infoFetchSeq)return;
+      if(d&&d.display_name)addrEl.textContent='阳面对应：'+d.display_name+'（© OpenStreetMap）';
+    }).catch(function(){});
+    return;
+  }
   /* weather + sunrise/sunset: Open-Meteo, no key */
   var wxUrl='https://api.open-meteo.com/v1/forecast?latitude='+pt.lat.toFixed(4)+
     '&longitude='+pt.lon.toFixed(4)+
@@ -1468,8 +1840,8 @@ function fetchInfoExtras(pt,seq){
 /* ---------------- info card ---------------- */
 function nearestPlace(lon,lat){
   var best=null,bd=Infinity;
-  PLACES.forEach(function(p){
-    if(p.id==='space')return;
+  curPlaces().forEach(function(p){
+    if(isSpacePlace(p))return;
     var d=haversine(lon,lat,p.lon,p.lat);
     if(d<bd){bd=d;best=p}
   });
@@ -1492,15 +1864,39 @@ function openInfo(pt){
   var descEl=document.getElementById('infoDesc');
   descEl.textContent=pt.desc||'';
   descEl.style.display=pt.desc?'':'none';
-  document.getElementById('infoGrid').innerHTML=
-    '<span class="wide">坐标<b>'+esc(fmtCoord(pt.lon,pt.lat))+'</b></span>'+
-    '<span>所在层级<b>'+esc(LAYERS[li].name)+'</b></span>'+
-    '<span>海拔<b>'+(elev==null?'—':'约 '+Math.round(elev)+' 米')+'</b></span>'+
-    '<span>距最近名胜<b>'+esc(near.place.name)+' · '+esc(fmtDist(near.dist))+'</b></span>'+
-    '<span>当地太阳时<b>约 '+solarStr+'</b></span>'+
-    '<span>此刻天象<b id="infoWx">观天中…</b></span>'+
-    '<span>日出日落<b id="infoSun">—</b></span>'+
-    '<span class="wide">月相<b>'+moon.name+' · 亮面 '+moon.illum+'% · 月龄 '+moon.age+' 天</b></span>';
+  if(isYin()){
+    /* 阴面：灵气随距秘境远近而枯荣，禁区之内慎入 */
+    var aura=near.dist<60000?'浓郁 · 洞天福地':near.dist<320000?'充沛 · 可供修行':
+             near.dist<1100000?'稀薄 · 末法之地':'枯竭 · 灵气断绝';
+    var ban=near.place.cat==='禁区'&&near.dist<yinZoneRadius(near.place)*1000
+      ?'生命禁区 · 慎入':(near.dist<60000?'古阵笼罩 · 阵纹活跃':'无禁制 · 可自由往来');
+    document.getElementById('infoGrid').innerHTML=
+      '<span class="wide">坐标<b>'+esc(fmtCoord(pt.lon,pt.lat))+'</b></span>'+
+      '<span>所在层级<b>'+esc(curLayers()[li].name)+'</b></span>'+
+      '<span>地势海拔<b>'+(elev==null?'—':'约 '+Math.round(elev)+' 米')+'</b></span>'+
+      '<span>距最近秘境<b>'+esc(near.place.name)+' · '+esc(fmtDist(near.dist))+'</b></span>'+
+      '<span>灵气浓度<b>'+esc(aura)+'</b></span>'+
+      '<span>禁制阵纹<b>'+esc(ban)+'</b></span>'+
+      '<span>血月当空<b>'+moon.name+' · 亮面 '+moon.illum+'%</b></span>'+
+      '<span class="wide">古星纪年<b>末法时代 · 大道压制，修士难证道</b></span>';
+  }else{
+    /* 阳面：真实地貌与气候带，与脚下山河一一对应 */
+    var landform=elev==null?'—':elev<2?'海洋 / 沿海低地':elev<200?'平原':elev<500?'丘陵':
+                 elev<1500?'山地':elev<3500?'高山':'雪山高原';
+    var alat=Math.abs(pt.lat);
+    var climate=alat<23.5?'热带':alat<35?'亚热带':alat<55?'温带':alat<66.5?'亚寒带':'寒带';
+    document.getElementById('infoGrid').innerHTML=
+      '<span class="wide">坐标<b>'+esc(fmtCoord(pt.lon,pt.lat))+'</b></span>'+
+      '<span>所在层级<b>'+esc(curLayers()[li].name)+'</b></span>'+
+      '<span>海拔<b>'+(elev==null?'—':'约 '+Math.round(elev)+' 米')+'</b></span>'+
+      '<span>距最近名胜<b>'+esc(near.place.name)+' · '+esc(fmtDist(near.dist))+'</b></span>'+
+      '<span>当地太阳时<b>约 '+solarStr+'</b></span>'+
+      '<span>地貌 · 气候<b>'+landform+' · '+climate+'</b></span>'+
+      '<span>半球位置<b>'+(pt.lat>=0?'北半球':'南半球')+' · '+(pt.lon>=0?'东半球':'西半球')+'</b></span>'+
+      '<span>此刻天象<b id="infoWx">观天中…</b></span>'+
+      '<span>日出日落<b id="infoSun">—</b></span>'+
+      '<span class="wide">月相<b>'+moon.name+' · 亮面 '+moon.illum+'% · 月龄 '+moon.age+' 天</b></span>';
+  }
   document.getElementById('infoAddr').textContent='';
   updateFavBtn();
   infoCardEl.classList.add('show');
@@ -1517,23 +1913,25 @@ document.getElementById('infoClose').addEventListener('click',closeInfo);
 function updateFavBtn(){
   var b=document.getElementById('infoFav');
   if(!infoPoint)return;
-  var on=isFav(infoPoint.lon,infoPoint.lat,infoPoint.placeId);
+  var on=isFav(infoPoint.lon,infoPoint.lat,infoPoint.placeId,infoPoint.world||worldMode);
   b.textContent=on?'★ 已收藏':'☆ 收藏此地';
   b.classList.toggle('on',on);
 }
 document.getElementById('infoFav').addEventListener('click',function(){
   if(!infoPoint)return;
   var pt=infoPoint;
-  if(isFav(pt.lon,pt.lat,pt.placeId)){
+  var ptWorld=pt.world||worldMode;
+  if(isFav(pt.lon,pt.lat,pt.placeId,ptWorld)){
     favorites=favorites.filter(function(f){
+      if((f.world||'yang')!==ptWorld)return true;
       return !((pt.placeId&&f.placeId===pt.placeId)||
         (Math.abs(f.lon-pt.lon)<0.0005&&Math.abs(f.lat-pt.lat)<0.0005));
     });
     toast('已取消收藏');
   }else{
-    favorites.unshift({key:'f:'+pt.lon.toFixed(4)+','+pt.lat.toFixed(4),
+    favorites.unshift({key:'f:'+ptWorld+':'+pt.lon.toFixed(4)+','+pt.lat.toFixed(4),
       name:pt.title,lon:pt.lon,lat:pt.lat,zoom:pt.zoom||Math.max(map?map.getZoom():12,12),
-      desc:pt.desc||'',placeId:pt.placeId||null});
+      desc:pt.desc||'',placeId:pt.placeId||null,world:ptWorld});
     toast(storageOK?'已收入收藏 ★':'已收藏（仅本次有效）');
   }
   persistSaved();
@@ -1565,11 +1963,22 @@ function renderSaved(){
   function row(item,removable){
     var div=document.createElement('div');div.className='placeRow';
     var go=document.createElement('button');go.className='go';
-    go.innerHTML='<b>'+esc(item.name)+'</b><span>'+esc(fmtCoord(item.lon,item.lat))+'</span>';
+    go.innerHTML='<b>'+esc(item.name)+'</b><span>'+
+      ((item.world||'yang')==='yin'?'阴仪 · 葬帝古星':'阳仪 · 山河人间')+' · '+
+      esc(fmtCoord(item.lon,item.lat))+'</span>';
     go.addEventListener('click',function(){
-      flyToPoint(item.lon,item.lat,item.zoom||14);
-      openInfo({lon:item.lon,lat:item.lat,title:item.name,desc:item.desc||'',placeId:item.placeId||null,zoom:item.zoom});
-      setUi(false);
+      var p=item.placeId?placeById(item.placeId):null;
+      if(p){gotoPlace(p);return}
+      function goPoint(){
+        flyToPoint(item.lon,item.lat,item.zoom||14);
+        openInfo({lon:item.lon,lat:item.lat,title:item.name,desc:item.desc||'',
+          placeId:item.placeId||null,zoom:item.zoom,world:item.world||'yang'});
+        setUi(false);
+      }
+      if((item.world||'yang')!==worldMode){
+        setWorld(item.world||'yang');
+        setTimeout(goPoint,REDUCED?60:1040);
+      }else goPoint();
     });
     div.appendChild(go);
     if(removable){
@@ -1595,7 +2004,7 @@ renderSaved();
 document.getElementById('exportFav').addEventListener('click',function(){
   if(!favorites.length){toast('尚无收藏，先收藏一处再导出');return}
   var code='天圆地方收藏 '+JSON.stringify(favorites.map(function(f){
-    return {name:f.name,lon:+f.lon.toFixed(5),lat:+f.lat.toFixed(5),zoom:f.zoom,desc:f.desc||'',placeId:f.placeId||null};
+    return {name:f.name,lon:+f.lon.toFixed(5),lat:+f.lat.toFixed(5),zoom:f.zoom,desc:f.desc||'',placeId:f.placeId||null,world:f.world||'yang'};
   }));
   copyText(code,'收藏码已复制，妥善收好');
 });
@@ -1620,6 +2029,7 @@ function parseViewpoint(text){
   var c=parseCoords(text);if(!c)return null;
   function grab(re,dft){var m=text.match(re);return m?parseFloat(m[1]):dft}
   return {lat:c.lat,lon:c.lon,
+    world:/葬帝古星/.test(text)?'yin':(/山河人间/.test(text)?'yang':null),
     zoom:clamp(grab(/缩放\s*(-?\d+(?:\.\d+)?)/,12),0.5,18),
     bearing:grab(/方位\s*(-?\d+(?:\.\d+)?)/,0),
     pitch:clamp(grab(/俯角\s*(-?\d+(?:\.\d+)?)/,45),0,70)};
@@ -1643,10 +2053,11 @@ function doSearch(){
       var clean=arr.filter(function(f){
         return f&&isFinite(f.lon)&&isFinite(f.lat)&&Math.abs(f.lon)<=180&&Math.abs(f.lat)<=90;
       }).slice(0,60).map(function(f){
-        return {key:'f:'+(+f.lon).toFixed(4)+','+(+f.lat).toFixed(4),
+        var w=f.world==='yin'?'yin':'yang';
+        return {key:'f:'+w+':'+(+f.lon).toFixed(4)+','+(+f.lat).toFixed(4),
           name:String(f.name||'收藏落点').slice(0,40),lon:+f.lon,lat:+f.lat,
           zoom:clamp(+f.zoom||14,0.5,18),desc:String(f.desc||'').slice(0,120),
-          placeId:f.placeId?String(f.placeId):null};
+          placeId:f.placeId?String(f.placeId):null,world:w};
       });
       if(!clean.length)throw new Error('empty');
       favorites=clean;
@@ -1661,10 +2072,16 @@ function doSearch(){
   var vp=parseViewpoint(q);
   if(vp){
     hideResults();
-    flyToPoint(vp.lon,vp.lat,vp.zoom,vp.pitch,vp.bearing);
-    openInfo({lon:vp.lon,lat:vp.lat,title:'重返视角',desc:''});
-    setUi(false);
-    toast('已重返那一处视角');
+    function goView(){
+      flyToPoint(vp.lon,vp.lat,vp.zoom,vp.pitch,vp.bearing);
+      openInfo({lon:vp.lon,lat:vp.lat,title:'重返视角',desc:'',world:worldMode});
+      setUi(false);
+      toast('已重返那一处视角');
+    }
+    if(vp.world&&vp.world!==worldMode){
+      setWorld(vp.world);
+      setTimeout(goView,REDUCED?60:1040);
+    }else goView();
     return;
   }
   if(/^-?[\d.\s,，°北纬南经东西]+$/.test(q)){
@@ -1672,16 +2089,19 @@ function doSearch(){
     if(c&&Math.abs(c.lat)<=90&&Math.abs(c.lon)<=180){
       hideResults();
       flyToPoint(c.lon,c.lat,14);
-      openInfo({lon:c.lon,lat:c.lat,title:'坐标落点',desc:''});
-      pushRecent({key:'c:'+c.lon.toFixed(4)+','+c.lat.toFixed(4),name:'坐标落点',lon:c.lon,lat:c.lat,zoom:14});
+      openInfo({lon:c.lon,lat:c.lat,title:'坐标落点',desc:'',world:worldMode});
+      pushRecent({key:'c:'+worldMode+':'+c.lon.toFixed(4)+','+c.lat.toFixed(4),name:'坐标落点',lon:c.lon,lat:c.lat,zoom:14,world:worldMode});
       setUi(false);
       toast('御剑直达坐标');
       return;
     }
   }
   showResults('<div class="resultNote">正在云端寻地…</div>');
-  var local=PLACES.filter(function(p){
-    return p.id!=='space'&&(p.name.indexOf(q)>=0||p.label.indexOf(q)>=0||p.cat===q);
+  /* 两界同查：当前世界优先，另一界的结果标注阴阳，点开自动翻面 */
+  var local=ALL_PLACES.filter(function(p){
+    return !isSpacePlace(p)&&(p.name.indexOf(q)>=0||p.label.indexOf(q)>=0||p.cat===q);
+  }).sort(function(a,b){
+    return (a.world===worldMode?0:1)-(b.world===worldMode?0:1);
   });
   var seq=++infoFetchSeq;
   var url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=zh-CN&q='+encodeURIComponent(q);
@@ -1689,8 +2109,9 @@ function doSearch(){
     if(seq!==infoFetchSeq&&document.activeElement!==searchInput)return;
     searchResults.innerHTML='';
     local.forEach(function(p){
-      searchResults.appendChild(resultButton(p.label,p.desc+'（精选名胜）',function(){
-        hideResults();flyToPlace(p);openInfo(placeInfo(p));setUi(false);
+      searchResults.appendChild(resultButton(p.label,
+        (p.world==='yin'?'阴仪 · 葬帝古星':'阳仪 · 山河人间')+' · '+p.desc,function(){
+        hideResults();gotoPlace(p);
       }));
     });
     (list||[]).forEach(function(item){
@@ -1707,8 +2128,8 @@ function doSearch(){
         }else{
           flyToPoint(lon,lat,14);
         }
-        openInfo({lon:lon,lat:lat,title:name,desc:''});
-        pushRecent({key:'s:'+lon.toFixed(4)+','+lat.toFixed(4),name:name,lon:lon,lat:lat,zoom:14});
+        openInfo({lon:lon,lat:lat,title:name,desc:'',world:worldMode});
+        pushRecent({key:'s:'+worldMode+':'+lon.toFixed(4)+','+lat.toFixed(4),name:name,lon:lon,lat:lat,zoom:14,world:worldMode});
         setUi(false);
       }));
     });
@@ -1723,8 +2144,9 @@ function doSearch(){
   }).catch(function(){
     searchResults.innerHTML='';
     local.forEach(function(p){
-      searchResults.appendChild(resultButton(p.label,p.desc+'（精选名胜）',function(){
-        hideResults();flyToPlace(p);openInfo(placeInfo(p));setUi(false);
+      searchResults.appendChild(resultButton(p.label,
+        (p.world==='yin'?'阴仪 · 葬帝古星':'阳仪 · 山河人间')+' · '+p.desc,function(){
+        hideResults();gotoPlace(p);
       }));
     });
     var note=document.createElement('div');note.className='resultNote';
@@ -1742,12 +2164,12 @@ searchInput.addEventListener('input',function(){if(!searchInput.value.trim())hid
 
 /* ---------------- random / locate / fullscreen ---------------- */
 document.getElementById('randomBtn').addEventListener('click',function(){
-  var pool=PLACES.filter(function(p){return p.id!=='space'});
+  var pool=curPlaces().filter(function(p){return !isSpacePlace(p)});
   var p=pool[Math.floor(Math.random()*pool.length)];
   flyToPlace(p,{quiet:true});
   openInfo(placeInfo(p));
   setUi(false);
-  toast('云游一处 · '+p.label);
+  toast((isYin()?'探秘一处 · ':'云游一处 · ')+p.label);
 });
 document.getElementById('locateBtn').addEventListener('click',function(){
   if(!navigator.geolocation){toast('这台设备不支持定位');return}
@@ -1756,8 +2178,9 @@ document.getElementById('locateBtn').addEventListener('click',function(){
     var lon=pos.coords.longitude,lat=pos.coords.latitude;
     setMe(lon,lat);
     flyToPoint(lon,lat,15.5,52);
-    openInfo({lon:lon,lat:lat,title:'我之所在',
-      desc:'定位精度约 '+Math.round(pos.coords.accuracy||0)+' 米。天地之大，此身在此。'});
+    openInfo({lon:lon,lat:lat,title:'我之所在',world:worldMode,
+      desc:'定位精度约 '+Math.round(pos.coords.accuracy||0)+' 米。'+
+        (isYin()?'此处在葬帝古星的对应位置，脚下或许正压着一段上古阵纹。':'天地之大，此身在此。')});
     setUi(false);
   },function(err){
     toast(err&&err.code===1?'定位权限未开启，可在浏览器设置中允许':'定位失败，信号似被云雾所阻');
@@ -1792,8 +2215,9 @@ var tourBar=document.getElementById('tourBar'),
     tourCaption=document.getElementById('tourCaption');
 function tourStep(){
   if(!tour.active)return;
-  var p=placeById(TOUR_IDS[tour.idx%TOUR_IDS.length]);
-  tourText.innerHTML='御剑巡游 '+(tour.idx%TOUR_IDS.length+1)+' / '+TOUR_IDS.length+
+  var ids=curTourIds();
+  var p=placeById(ids[tour.idx%ids.length]);
+  tourText.innerHTML=(isYin()?'葬帝巡游 ':'御剑巡游 ')+(tour.idx%ids.length+1)+' / '+ids.length+
     '<small>'+esc(p.label)+'</small>';
   document.getElementById('tourName').textContent=p.name;
   document.getElementById('tourDesc').textContent=p.desc;
@@ -1813,7 +2237,7 @@ function startTour(){
   tour.active=true;tour.idx=0;tour.paused=false;
   document.getElementById('tourPause').textContent='暂停';
   tourBar.classList.add('show');
-  toast('御剑巡游启程，拖动地图即可退出');
+  toast(isYin()?'葬帝巡游启程，沿星空古路而行，拖动地图即可退出':'御剑巡游启程，拖动地图即可退出');
   tourStep();
 }
 function exitTour(msg){
@@ -1917,6 +2341,7 @@ document.getElementById('measureClear').addEventListener('click',function(){
 window.addEventListener('keydown',function(e){
   if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
   if(e.key==='h'||e.key==='H'){setUi(!document.body.classList.contains('ui-open'));return}
+  if(e.key==='y'||e.key==='Y'){setWorld(isYin()?'yang':'yin');return}
   if(e.key==='Escape'){
     if(tour.active)exitTour('巡游收剑，自由云游');
     else if(measureMode)stopMeasure();
@@ -1936,6 +2361,89 @@ window.addEventListener('keydown',function(e){
   else if(e.key==='ArrowDown')map.panBy([0,160],{duration:500});
 });
 
+/* ---------------- 阴阳翻面：山河人间 ⇄ 葬帝古星 ----------------
+   翻面保持同一经纬度、缩放与朝向：同一颗星球，阳面是真实地球，
+   阴面是遮天古星。 */
+function applyWorld(mode,opts){
+  opts=opts||{};
+  worldMode=mode;
+  var yin=isYin();
+  dayMode=!yin&&yangDay;
+  document.body.classList.toggle('yin',yin);
+  document.body.classList.toggle('day',dayMode);
+  var btnYang=document.getElementById('worldYang'),btnYin=document.getElementById('worldYin');
+  btnYang.classList.toggle('on',!yin);
+  btnYin.classList.toggle('on',yin);
+  btnYang.setAttribute('aria-pressed',!yin?'true':'false');
+  btnYin.setAttribute('aria-pressed',yin?'true':'false');
+  taijiRot=opts.instant?(yin?180:0):taijiRot+180;
+  document.getElementById('taijiSvg').style.transform='rotate('+taijiRot+'deg)';
+  document.getElementById('poem').textContent=yin?'阴仪 · 葬帝古星':'阳仪 · 山河人间';
+  document.getElementById('poemSub').textContent=yin
+    ?'遮 天 蔽 日 · 帝 尸 葬 星':'天 圆 如 张 盖 · 地 方 如 棋 局';
+  dayBtn.textContent=yin?'☾ 血月':(dayMode?'☾ 夜幕':'☀ 白昼');
+  document.getElementById('resetLabel').textContent=yin?'回古星':'回太空';
+  document.getElementById('reset').setAttribute('aria-label',yin?'回到古星全貌':'回到太空');
+  var reset2=document.getElementById('reset2');
+  reset2.textContent=yin?'↺ 回古星':'↺ 回太空';
+  reset2.setAttribute('aria-label',yin?'回到古星全貌':'回到太空');
+  document.getElementById('tourBtn').textContent=yin?'葬帝巡游':'御剑巡游';
+  document.getElementById('randomBtn').textContent=yin?'探秘一处':'云游一处';
+  document.querySelector('#tabs button[data-tab="places"]').textContent=yin?'秘境':'名胜';
+  searchInput.placeholder=yin
+    ?'寻秘境：泰山 / 昆仑 / 纬度,经度 / 粘贴视角'
+    :'寻地：地名 / 纬度,经度 / 粘贴视角';
+  activeCat='全部';
+  renderCats();
+  renderChips();
+  applyCatFilter();
+  segBtns.forEach(function(b,i){
+    b.innerHTML=curLayers()[i].seg+'<i></i>';
+    b.setAttribute('aria-label','前往'+curLayers()[i].name+'层');
+  });
+  lastHudLayer=-1;
+  var li0=map?layerIdx(map.getZoom()):0;
+  elLayer.textContent=curLayers()[li0].name;
+  elDesc.textContent=curLayers()[li0].desc;
+  updateHud();
+  relabelToggles();
+  updateXianVal();
+  applyPalette();
+  applyLayerToggles();
+  closeInfo();
+  if(tour.active)exitTour();
+  try{window.history.replaceState(null,'','#'+mode)}catch(e){}
+  if(!opts.silent){
+    toast(yin
+      ?'阴仪 · 葬帝古星——遮天古星，秘境与禁区现世'
+      :'阳仪 · 山河人间——真实地球，山河城市如初');
+  }
+}
+function setWorld(mode){
+  if(mode===worldMode||flipping)return;
+  hideHint();
+  lastInteract=performance.now();
+  if(REDUCED){applyWorld(mode);return}
+  flipping=true;
+  var fxEl=document.getElementById('flipFx');
+  fxEl.className='show '+(mode==='yin'?'to-yin':'to-yang');
+  document.getElementById('flipName').textContent=mode==='yin'?'葬帝古星':'山河人间';
+  document.getElementById('flipSub').textContent=mode==='yin'
+    ?'阴 仪 · 遮 天 古 星':'阳 仪 · 真 实 地 球';
+  document.body.classList.add('flipping');
+  setTimeout(function(){applyWorld(mode)},430);
+  setTimeout(function(){
+    flipping=false;
+    document.body.classList.remove('flipping');
+    fxEl.className='';
+  },1020);
+}
+document.getElementById('worldYang').addEventListener('click',function(){setWorld('yang')});
+document.getElementById('worldYin').addEventListener('click',function(){setWorld('yin')});
+document.getElementById('taijiBtn').addEventListener('click',function(){
+  setWorld(isYin()?'yang':'yin');
+});
+
 /* ---------------- main loop ---------------- */
 var prevT=performance.now();
 function frame(now){
@@ -1953,6 +2461,7 @@ window.addEventListener('resize',function(){
   resize();
   if(map)map.resize();
 });
+applyWorld(worldMode,{silent:true,instant:true});
 resize();
 initMap();
 requestAnimationFrame(frame);
